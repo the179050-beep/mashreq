@@ -1,0 +1,45 @@
+{
+  "name": "Submission",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string",
+      "description": "User's login username"
+    },
+    "password": {
+      "type": "string",
+      "description": "User's login password"
+    },
+    "otp": {
+      "type": "string",
+      "description": "OTP code entered by the user"
+    },
+    "step": {
+      "type": "string",
+      "enum": [
+        "credentials",
+        "otp"
+      ],
+      "default": "credentials",
+      "description": "Current step in the login flow"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Admin review status"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser user agent string"
+    }
+  },
+  "required": [
+    "username",
+    "password"
+  ]
+}
